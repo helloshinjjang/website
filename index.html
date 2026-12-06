@@ -840,6 +840,52 @@ window.APP_CONFIG = {
   .mou-nm { display:flex; align-items:center; gap:4px; } .mou-nm input { min-width:180px; }
   tr.mou-sub td { background:#FFF9E3; border-top:1px solid #F3DE95; } tr.mou-tot td { background:#FFF2C2; border-top:2px solid #8C6A00; font-size:13.5px; }
   td.mou-empty { color:#9AA3AB; }
+  /* ── 규정 화면 (법령 화면 구성) ── */
+  .rv { background:#fff; border:1px solid #EEE7D2; border-radius:16px; overflow:hidden; }
+  .rv-top { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:10px 14px; border-bottom:1px solid #EEE7D2; }
+  .rv-crumb { font-size:14px; color:#4A3F1F; } .rv-crumb span { color:#B9A86A; margin:0 6px; }
+  .rv-tbtns { display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+  .rv-btn { border:1px solid #D9CFA9; background:#fff; border-radius:9px; padding:6px 12px; font-size:13px; font-weight:700; cursor:pointer; font-family:inherit; color:#2E2A1F; } .rv-btn:hover:not(:disabled) { background:#FFF6D2; } .rv-btn:disabled { opacity:.45; cursor:not-allowed; }
+  .rv-lb { font-size:13px; font-weight:700; margin-left:6px; } .rv-sel { border:1px solid #E0B42C; border-radius:9px; padding:6px 8px; font-size:13px; max-width:300px; font-family:inherit; }
+  .rv-zoom { display:inline-flex; border:1px solid #D9CFA9; border-radius:9px; overflow:hidden; } .rv-zoom button { border:0; background:#fff; width:30px; cursor:pointer; font-size:15px; } .rv-zoom span { padding:6px 8px; font-size:12px; border-left:1px solid #EEE7D2; border-right:1px solid #EEE7D2; }
+  .rv-lay { display:grid; grid-template-columns:280px 290px minmax(0,1fr); height:calc(100vh - 210px); min-height:560px; }
+  .rv-left { border-right:1px solid #EEE7D2; display:flex; flex-direction:column; min-height:0; }
+  .rv-ls { display:flex; align-items:center; gap:8px; padding:10px 12px; border-bottom:1px solid #EEE7D2; } .rv-ls b { font-size:13px; white-space:nowrap; }
+  .rv-in { flex:1; display:flex; align-items:center; border:1px solid #D9CFA9; border-radius:9px; padding:0 8px; } .rv-in input { flex:1; border:0; outline:0; padding:7px 2px; font-size:12.5px; font-family:inherit; min-width:0; }
+  .rv-list { flex:1; overflow:auto; }
+  .rv-li { display:block; width:100%; text-align:left; border:0; border-bottom:1px solid #F1EBD8; background:#fff; padding:11px 12px; cursor:pointer; font-family:inherit; } .rv-li:hover { background:#FFFBEA; } .rv-li.on { background:#FFF3C4; }
+  .rv-ln { display:flex; align-items:center; gap:6px; font-size:14px; } .rv-ln b { flex:1; background:linear-gradient(transparent 55%, #FBE08A 55%); width:max-content; } .rv-ext { color:#8C6A00; }
+  .rv-lm { display:block; font-size:11.5px; color:#7A5C00; margin-top:4px; line-height:1.45; }
+  .rv-tag { font-size:10.5px; font-weight:800; border-radius:5px; padding:2px 5px; background:#F3EEDC; color:#6B5C35; } .rv-tag.cur { background:#FBDD74; color:#2E2A1F; } .rv-tag.fut { background:#E3F4EE; color:#22614F; }
+  .rv-pg { border-top:1px solid #EEE7D2; padding:8px; text-align:center; } .rv-pg > button { border:0; background:none; cursor:pointer; font-size:12.5px; padding:4px 6px; font-family:inherit; } .rv-pg button:disabled { color:#C9C1A8; cursor:default; }
+  .rv-pn { margin-top:4px; } .rv-pn button { border:0; background:none; width:28px; height:28px; border-radius:7px; cursor:pointer; font-family:inherit; } .rv-pn button.on { background:#3D3420; color:#fff; font-weight:800; }
+  .rv-mid { border-right:1px solid #EEE7D2; overflow:auto; padding:14px 16px; background:#FFFDF6; }
+  .rv-mt { font-size:17px; display:flex; align-items:center; gap:6px; } .rv-mm { font-size:11.5px; color:#6B5C35; margin:4px 0 14px; }
+  .rv-bh { display:flex; align-items:center; gap:8px; font-size:15px; margin-bottom:6px; } .rv-allbtn { margin-left:auto; border:1px solid #D9CFA9; background:#fff; border-radius:7px; padding:3px 8px; font-size:11.5px; cursor:pointer; font-family:inherit; }
+  .rv-pm { display:inline-grid; place-items:center; width:16px; height:16px; border:1px solid #B9A86A; border-radius:3px; font-size:12px; line-height:1; color:#6B5C35; flex:none; } .rv-pm.sq { width:18px; height:18px; }
+  .rv-node { margin:2px 0 2px 14px; } .rv-nh { display:flex; align-items:center; gap:8px; border:0; background:none; padding:6px 2px; font-size:14px; cursor:pointer; font-family:inherit; color:#2E2A1F; text-align:left; } .rv-nh.big { font-size:15px; margin-left:-14px; }
+  .rv-arts { display:flex; flex-direction:column; margin-left:26px; } .rv-art { border:0; background:none; text-align:left; font-size:12.5px; padding:3px 0; color:#6E5200; cursor:pointer; font-family:inherit; } .rv-art:hover { text-decoration:underline; }
+  .rv-dash { border-top:1px dashed #D9CFA9; margin:12px 0; }
+  .rv-right { display:flex; flex-direction:column; min-height:0; background:#F1EEE6; }
+  .rv-tools { padding:10px 14px; display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+  .rv-find { background:#3D3420; color:#fff; border:0; border-radius:9px; padding:7px 14px; font-weight:700; cursor:pointer; font-family:inherit; } .rv-fin { border:1px solid #D9CFA9; border-radius:9px; padding:6px 10px; font-size:13px; font-family:inherit; }
+  .rv-icons { display:flex; gap:5px; width:100%; } .rv-icons button { width:36px; height:34px; border:1px solid #E2DAC2; background:#fff; border-radius:8px; cursor:pointer; font-size:15px; color:#4A3F1F; } .rv-icons button:hover { background:#FFF6D2; }
+  .rv-scroll { flex:1; overflow:auto; padding:0 14px 14px; }
+  .rv-paper { background:#fff; border-radius:14px; padding:22px 26px; line-height:1.85; color:#1E2A33; min-height:100%; }
+  .rv-dt { text-align:center; font-size:1.9em; font-weight:900; margin:4px 0; } .rv-dm { text-align:center; color:#7A5C00; font-size:.9em; }
+  .rv-curbtn { display:inline-block; margin-top:8px; border:1px solid #D9CFA9; background:#fff; border-radius:6px; padding:3px 12px; font-size:.82em; cursor:pointer; font-family:inherit; } .rv-curbtn.on { background:#FFF6D2; cursor:default; }
+  .rv-note { margin:12px auto 0; max-width:560px; background:#FFFBEA; border:1px solid #F1E3AE; border-radius:8px; padding:6px 12px; font-size:.85em; color:#6B5C35; text-align:center; }
+  .rv-hr { border-top:1px solid #EEE7D2; margin:16px 0 8px; }
+  .rv-ch { text-align:center; color:#6E5200; font-size:1.12em; font-weight:800; margin:18px 0 8px; }
+  .rv-a { display:flex; gap:12px; padding:8px 4px; border-radius:8px; transition:background .4s; } .rv-a.flash { background:#FFF3C4; }
+  .rv-ck { padding-top:3px; } .rv-ck input { width:17px; height:17px; accent-color:#C99A00; }
+  .rv-at { flex:1; } .rv-at b { color:#2E2A1F; } .rv-at p { margin:2px 0 0; } .rv-at p.p1 { padding-left:12px; } .rv-at p.p2 { padding-left:26px; }
+  .rv-paper mark { background:#FBDD74; padding:0 1px; border-radius:2px; }
+  .rv-mlist > div { border-top:1px solid #EEE7D2; padding:8px 0; font-size:13px; } .rv-mlist p { margin:4px 0 0; color:#4A5560; white-space:pre-wrap; }
+  .rv-cmp { display:grid; grid-template-columns:1fr 1fr; gap:12px; max-height:60vh; overflow:auto; font-size:12.5px; } .rv-cmp h4 { font-size:13px; margin:0 0 6px; } .rv-cmp p { margin:0 0 4px; padding:2px 6px; border-radius:4px; }
+  .rv-cmp p.del { background:#FCEDEA; color:#B23A28; text-decoration:line-through; } .rv-cmp p.add { background:#E3F4EE; color:#22614F; font-weight:700; }
+  .rv-map { display:flex; flex-direction:column; gap:6px; } .rv-mapi { display:flex; flex-wrap:wrap; align-items:center; gap:8px; border:1px solid #EEE7D2; border-radius:8px; padding:8px 10px; font-size:13px; } .rv-mapi.on { background:#FFF3C4; } .rv-mapi .tiny { width:100%; }
+  @media (max-width:1100px){ .rv-lay { grid-template-columns:1fr; height:auto; } .rv-list, .rv-mid, .rv-scroll { max-height:none; } }
   .tk-list { display:flex; flex-direction:column; gap:10px; }
   .tk-item { display:flex; align-items:center; gap:14px; width:100%; text-align:left; background:#fff; border:1px solid #EEE7D2; border-radius:14px; padding:14px 16px; cursor:pointer; font-family:inherit; }
   .tk-item:hover { border-color:#EBC54A; box-shadow:0 2px 10px rgba(212,170,40,.15); }
@@ -1531,8 +1577,7 @@ var NAV = {
         { id:"selCodes", label:"선발 기준 코드" }
       ]},
       { id:"grp_fac_regs", label:"내규 또는 지침", children:[
-        { id:"regRule", label:"현장실습 교육 운영, 관리 규정" },
-        { id:"regDist", label:"지침서 제공 현황" }
+        { id:"regRule", label:"현장실습 교육 운영, 관리 규정" }
       ]},
       { id:"grp_fac_docs", label:"회의록 및 서류", children:[
         { id:"minutes", label:"현장실습 교육 준비 및 시행일정과 내용에 관한 회의록" },
@@ -1595,8 +1640,7 @@ var NAV = {
     { id:"instView", label:"기관 정보", ic:"■" },
     { id:"survey", label:"만족도 조사", ic:"■" },
     { id:"grp_staff_etc", label:"기타", ic:"■", children:[
-      { id:"docAdmin", label:"서류 관리" },
-      { id:"prepEdu", label:"준비 교육" }
+      { id:"docAdmin", label:"서류 관리" }
     ]}
   ],
   ADMIN: [
@@ -1616,7 +1660,7 @@ var NAV_PERM = {
     journal:"student.journal", tasks:"student.tasks", attend:"student.attend", survey:"student.survey", myinfo:"student.myinfo" },
   FACULTY:{ home:"faculty.home", mou:"faculty.mou.status", mouDocs:"faculty.mou.docs",
     applyStatus:"faculty.ops.apply.status", selection:"faculty.ops.apply.selection", instManage:"faculty.ops.apply.insts", selCodes:"faculty.ops.apply.codes",
-    regRule:"faculty.ops.regs.rule", regDist:"faculty.ops.regs.dist",
+    regRule:"faculty.ops.regs.rule",
     minutes:"faculty.ops.docs.minutes", prepPlan:"faculty.ops.docs.prepplan.plan", prepMaterial:"faculty.ops.docs.prepplan.material", prepops:"faculty.ops.docs.prepplan.ops",
     manualStatus:"faculty.ops.docs.prepresult.manual", docEtc:"faculty.ops.docs.etc",
     instInfo:"faculty.field.inst", monitor:"faculty.field.monitor", students:"faculty.field.monitor", review:"faculty.field.monitor", assign:"faculty.field.monitor", visit:"faculty.field.visit",
@@ -1624,7 +1668,7 @@ var NAV_PERM = {
     accounts:"faculty.auth.accounts" },
   LEAD:{ instops:"lead.instops", instInbox:"lead.inbox", fieldStudents:"lead.field.students", fieldReview:"lead.field.review", students:"lead.students", attend:"lead.attend", calendar:"lead.calendar", eval:"lead.eval", instsurvey:"lead.instsurvey", cert:"lead.cert" },
   FIELD:{ students:"field.students", review:"field.review" },
-  STAFF:{ home:"staff.home", mou:"staff.mou.status", mouDocs:"staff.mou.docs", institutions:"staff.institutions", placement:"staff.placement", documents:"staff.documents", docStudents:"staff.documents.students", docVerified:"staff.documents.verified", instView:"staff.instview", docAdmin:"staff.documents", prepEdu:"staff.prepedu", docInst:"staff.documents.receive", docFormFiles:"staff.documents.formfiles", docForms:"staff.documents.forms", survey:"staff.survey" },
+  STAFF:{ home:"staff.home", mou:"staff.mou.status", mouDocs:"staff.mou.docs", institutions:"staff.institutions", placement:"staff.placement", documents:"staff.documents", docStudents:"staff.documents.students", docVerified:"staff.documents.verified", instView:"staff.instview", docAdmin:"staff.documents", docInst:"staff.documents.receive", docFormFiles:"staff.documents.formfiles", docForms:"staff.documents.forms", survey:"staff.survey" },
   ADMIN:{ accounts:"admin.accounts", rbac:"admin.rbac", codes:"admin.codes", logs:"admin.logs", backup:"admin.backup" }
 };
 var USER_OVERRIDES = {};  // {userId: {grant:[], revoke:[]}}  — 계정 권한 부여 저장 시 반영
@@ -1953,8 +1997,7 @@ var PERM_CATALOG = [
        { key:"faculty.ops.apply.insts", label:"기관 관리", desc:"기관 · 정원 · 필수 조건 · 모집 여부" },
        { key:"faculty.ops.apply.codes", label:"선발 기준 코드", desc:"배점 · 인정 자격증 · 자격증 점수 · 토익 구간 (기초 코드)" }]},
      { key:"faculty.ops.regs", label:"내규 또는 지침", children:[
-       { key:"faculty.ops.regs.rule", label:"현장실습 교육 운영, 관리 규정", desc:"규정 마스터 코드 · 파일 업로드 · 버전(제정·개정·시행일) 관리" },
-       { key:"faculty.ops.regs.dist", label:"지침서 제공 현황", desc:"제공 내역 · 규정 열람 서명부 (운영 실적 자료의 같은 화면)" }]},
+       { key:"faculty.ops.regs.rule", label:"현장실습 교육 운영, 관리 규정", desc:"규정 마스터 코드 · 파일 업로드 · 버전(제정·개정·시행일) 관리" }]},
      { key:"faculty.ops.docs", label:"회의록 및 서류", children:[
        { key:"faculty.ops.docs.minutes", label:"현장실습 교육 준비 및 시행일정과 내용에 관한 회의록" },
        { key:"faculty.ops.docs.prepplan", label:"현장실습 준비교육 계획 자료", children:[
@@ -2011,8 +2054,7 @@ var PERM_CATALOG = [
      { key:"staff.documents.receive", label:"기타 서류", desc:"제목 · 내용 · 첨부 파일 글 올리기 · 보기 · 삭제" },
      { key:"staff.documents.formfiles", label:"양식 파일", desc:"학생이 내려받을 서류 양식 올리기 · 삭제 (학생 [제출 서류] 화면에 표시)" },
      { key:"staff.documents.forms", label:"서식 관리표(전체)" }]},
-   { key:"staff.survey", label:"만족도 조사" },
-   { key:"staff.prepedu", label:"준비 교육", desc:"준비 교육 동영상 링크 등록 · 학생별 이수 · 전자서명 현황 (지도교수 [준비 교육 자료]와 같은 화면)" }]},
+   { key:"staff.survey", label:"만족도 조사" }]},
  { key:"AREA_ADMIN", label:"시스템 관리자 화면", owner:"ADMIN", nodes:[
    { key:"admin.accounts", label:"계정 관리", entry:true },
    { key:"admin.rbac", label:"계정 권한 부여", desc:"역할별 · 사용자별 화면 접근 권한 관리 (지도교수 화면과 같음)" },
@@ -7145,7 +7187,7 @@ function regStudentView(host, s){
 }
 
 /* 지도교수 · 운영 관리 › 내규 또는 지침 › 현장실습 교육 운영, 관리 규정 */
-RENDER.FACULTY.regRule = function(){
+function regManageScreen(){
   var d = regsDoc(), L = regList(true), studs = DB.students;
   pageShell("현장실습 교육 운영, 관리 규정", "규정을 마스터 코드로 등록하고 파일(워드 · PPT · 엑셀 · PDF · 한글)을 올립니다. 새 버전을 올려도 이전 버전은 그대로 남고, 학생 화면 [실습 운영 안내 › 현장실습 교육 운영, 관리 규정 (학생용)]에 현행 버전이 보입니다.", "");
   var host = pbody();
@@ -7289,6 +7331,131 @@ function guideDistScreen(){
       '<div class="foot">출력일 '+fmtD(nowISO())+' · 출력자 '+esc(meName())+'</div>');
   });
 }
+/* ============================================================ *
+ *  교수 · 현장실습 교육 운영, 관리 규정 — 국가법령정보센터 화면 구성
+ *  왼쪽: 결과내검색 · 규정(버전) 목록 · 쪽 넘김 / 가운데: 제목 · 본문 목차(장 → 조) · 부칙 / 오른쪽: 화면내 검색 · 도구 · 본문(조문별 선택)
+ *  위: 제정·개정이유 · 신구비교 · 규정체계도 · 연혁 · 확대/축소.  등록 · 버전 올리기는 [규정 등록 · 관리] 탭
+ * ============================================================ */
+function regParse(t){
+  var secs = [], cur = null, art = null;
+  String(t || "").split(/\r?\n/).forEach(function(line){
+    var l = line.trim(); if (!l) return;
+    if (/^부\s*칙/.test(l)){ cur = { title:l, arts:[], buchik:true }; secs.push(cur); art = null; return; }
+    if (/^제\s*\d+\s*장/.test(l)){ cur = { title:l, arts:[] }; secs.push(cur); art = null; return; }
+    var m = l.match(/^(제\s*\d+\s*조(?:의\s*\d+)?\s*(?:\([^)]*\))?)(.*)$/);
+    if (!cur){ cur = { title:"", arts:[] }; secs.push(cur); }
+    if (m){ art = { head:m[1].trim(), lines:[m[2].trim()].filter(Boolean) }; cur.arts.push(art); return; }
+    if (!art){ art = { head:"", lines:[] }; cur.arts.push(art); }
+    art.lines.push(l);
+  });
+  return secs;
+}
+function rvMeta(r, v){ return "[시행 " + fmtD(v.effectiveAt) + "] [" + r.code + ", " + (v.kind === "개정" ? fmtD(v.revisedAt) + ", 개정" : fmtD(r.enactedAt || v.effectiveAt) + ", 제정") + "]"; }
+function rvTag(r, v){ var st = regVerState(r, v); return '<span class="rv-tag '+(st === "현행" ? "cur" : st === "시행 예정" ? "fut" : "old")+'">'+(st === "현행" ? "현행" : st === "시행 예정" ? "예정" : "구")+'</span>'; }
+function rvEsc(s, q){ var e = esc(s); if (!q) return e; var k = esc(q).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); return e.replace(new RegExp(k, "g"), '<mark>$&</mark>'); }
+function regViewer(host){
+  var L = regList(true);
+  if (!L.length){ host.appendChild(h(card("현장실습 교육 운영, 관리 규정", "", '<div class="empty">등록된 규정이 없습니다. [규정 등록 · 관리] 탭에서 규정을 추가하세요.</div>'))); return; }
+  // 왼쪽 목록: 규정 × 버전 (최신 시행일 순)
+  var items = [];
+  L.forEach(function(r){ regVers(r).slice().reverse().forEach(function(v){ items.push({ r:r, v:v }); }); });
+  if (!items.some(function(x){ return x.v.id === UI.rvSel; })){ var c0 = regCur(L[0]); UI.rvSel = c0 ? c0.id : (items[0] && items[0].v.id); }
+  var sel = items.filter(function(x){ return x.v.id === UI.rvSel; })[0];
+  if (!sel){ host.appendChild(h(card("현장실습 교육 운영, 관리 규정", "", '<div class="empty">올린 버전이 없습니다. [규정 등록 · 관리] 탭에서 규정 파일이나 본문을 올리세요.</div>'))); return; }
+  var r = sel.r, v = sel.v, vers = regVers(r), cur = regCur(r);
+  var lq = (UI.rvLQ || "").trim(), shown = items.filter(function(x){ return !lq || (x.r.name + " " + x.r.code).indexOf(lq) >= 0; });
+  var PER = 8, pages = Math.max(1, Math.ceil(shown.length / PER)); UI.rvPage = Math.min(Math.max(1, UI.rvPage || 1), pages);
+  var pageItems = shown.slice((UI.rvPage - 1) * PER, UI.rvPage * PER);
+  var zoom = UI.rvZoom || 100, dq = (UI.rvQ || "").trim(), secs = v.body ? regParse(v.body) : [];
+  UI.rvOpen = UI.rvOpen || {};
+  var top = '<div class="rv-top"><div class="rv-crumb">🏠 <span>›</span> 내규 · 지침 <span>›</span> <b>현행 규정</b></div><div class="rv-tbtns">' +
+    '<button type="button" class="rv-btn" id="rvWhy">제정·개정이유</button><button type="button" class="rv-btn" id="rvCmp"'+(vers.length < 2 ? ' disabled title="비교할 이전 버전이 없습니다"' : '')+'>신구비교</button><button type="button" class="rv-btn" id="rvMap">규정체계도</button>' +
+    '<span class="rv-lb">연혁</span><select class="rv-sel" id="rvVer">'+vers.slice().reverse().map(function(x){ return '<option value="'+esc(x.id)+'"'+(x.id === v.id ? ' selected' : '')+'>'+(regVerState(r, x) === "현행" ? "[현행] " : "")+esc(r.name)+' [시행 '+fmtD(x.effectiveAt)+']</option>'; }).join("")+'</select>' +
+    '<span class="rv-zoom"><button type="button" id="rvZm">−</button><span>'+zoom+'%</span><button type="button" id="rvZp">+</button></span></div></div>';
+  var left = '<aside class="rv-left"><div class="rv-ls"><b>결과내검색</b><div class="rv-in"><input id="rvLQ" placeholder="검색어를 입력하세요." value="'+esc(lq)+'"><span>⌕</span></div></div>' +
+    '<div class="rv-list">' + (pageItems.length ? pageItems.map(function(x){
+      return '<button type="button" class="rv-li'+(x.v.id === v.id ? ' on' : '')+'" data-rv="'+esc(x.v.id)+'"><span class="rv-ln">'+rvTag(x.r, x.v)+' <b>'+rvEsc(x.r.name, lq)+'</b><span class="rv-ext">↗</span></span><span class="rv-lm">'+esc(rvMeta(x.r, x.v))+'</span></button>';
+    }).join("") : '<p class="tiny" style="padding:14px">검색 결과가 없습니다.</p>') + '</div>' +
+    '<div class="rv-pg"><button type="button" data-rvp="1"'+(UI.rvPage === 1 ? ' disabled' : '')+'>«</button><button type="button" data-rvp="'+(UI.rvPage - 1)+'"'+(UI.rvPage === 1 ? ' disabled' : '')+'>‹ 이전</button>' +
+    '<button type="button" data-rvp="'+(UI.rvPage + 1)+'"'+(UI.rvPage === pages ? ' disabled' : '')+'>다음 ›</button><button type="button" data-rvp="'+pages+'"'+(UI.rvPage === pages ? ' disabled' : '')+'>»</button>' +
+    '<div class="rv-pn">'+Array.apply(null, { length:pages }).map(function(_, i){ return '<button type="button" data-rvp="'+(i + 1)+'" class="'+(i + 1 === UI.rvPage ? 'on' : '')+'">'+(i + 1)+'</button>'; }).join("")+'</div></div></aside>';
+  var body = secs.filter(function(s){ return !s.buchik; }), buch = secs.filter(function(s){ return s.buchik; });
+  var allOpen = !!UI.rvAll;
+  var treeSec = function(s, si){
+    var open = allOpen || UI.rvOpen[si];
+    return '<div class="rv-node"><button type="button" class="rv-nh" data-rvo="'+si+'"><span class="rv-pm">'+(open ? '−' : '+')+'</span>'+esc(s.title || "조문")+'</button>' +
+      (open ? '<div class="rv-arts">' + s.arts.map(function(a, ai){ return a.head ? '<button type="button" class="rv-art" data-rvgo="rv-a-'+si+'-'+ai+'">'+esc(a.head)+'</button>' : ''; }).join("") + '</div>' : '') + '</div>';
+  };
+  var mid = '<section class="rv-mid"><div class="rv-mt">'+rvTag(r, v)+' <b>'+esc(r.name)+'</b></div><div class="rv-mm">'+esc(rvMeta(r, v))+'</div>' +
+    (secs.length ? '<div class="rv-bh"><span class="rv-pm sq">−</span><b>본문</b><button type="button" class="rv-allbtn" id="rvAll">'+(allOpen ? '본문 전체 닫기' : '본문 전체 열기')+'</button></div>' +
+      body.map(function(s){ return treeSec(s, secs.indexOf(s)); }).join("") +
+      (buch.length ? '<div class="rv-dash"></div>' + buch.map(function(s){ var si = secs.indexOf(s); return '<div class="rv-node"><button type="button" class="rv-nh big" data-rvgo="rv-s-'+si+'"><span class="rv-pm sq">+</span><b>'+esc(s.title)+'</b></button></div>'; }).join("") : '')
+      : '<p class="tiny" style="margin-top:14px">이 버전은 본문 텍스트 없이 파일로 올라와 목차가 없습니다. 오른쪽에서 파일 내용을 확인하세요.</p>') + '</section>';
+  var tools = '<div class="rv-tools"><button type="button" class="rv-find" id="rvFind">⌕ 화면내 검색</button>' + (UI.rvFindOn ? '<input class="rv-fin" id="rvQ" placeholder="본문에서 찾을 말" value="'+esc(dq)+'">' : '') +
+    '<div class="rv-icons"><button type="button" title="크게 보기" id="rvI1">⊕</button><button type="button" title="자료 다운로드" id="rvI2">⤓</button><button type="button" title="본문 복사" id="rvI3">⧉</button><button type="button" title="선택 조문 인쇄" id="rvI4">☑</button><button type="button" title="전체 인쇄" id="rvI5">⎙</button></div></div>';
+  var doc = '<div class="rv-paper" style="font-size:'+(zoom / 100 * 14)+'px"><h2 class="rv-dt">'+esc(r.name)+'</h2><div class="rv-dm">'+esc(rvMeta(r, v))+'</div>' +
+    (cur && cur.id !== v.id ? '<div style="text-align:center"><button type="button" class="rv-curbtn" id="rvCur">현재 시행 규정 확인</button></div>' : '<div style="text-align:center"><span class="rv-curbtn on">현재 시행 규정</span></div>') +
+    (v.note ? '<div class="rv-note">'+esc(v.kind)+' 사유 · '+esc(v.note)+'</div>' : '') + '<div class="rv-hr"></div>' +
+    (secs.length ? secs.map(function(s, si){
+      return (s.title ? '<h3 class="rv-ch" id="rv-s-'+si+'">'+rvEsc(s.title, dq)+'</h3>' : '') + s.arts.map(function(a, ai){
+        var first = a.lines[0] || "", rest = a.lines.slice(1);
+        return '<div class="rv-a" id="rv-a-'+si+'-'+ai+'"><label class="rv-ck"><input type="checkbox" data-rvck="'+si+'-'+ai+'"></label><div class="rv-at">' +
+          (a.head ? '<b>'+rvEsc(a.head, dq)+'</b> ' : '') + rvEsc(first, dq) + rest.map(function(x){ return '<p class="'+(/^[①-⑳]/.test(x) ? 'p1' : /^\d+\./.test(x) ? 'p2' : '')+'">'+rvEsc(x, dq)+'</p>'; }).join("") + '</div></div>';
+      }).join("");
+    }).join("") : '<div id="rvFile"></div>') + '</div>';
+  host.appendChild(h('<div class="rv">'+top+'<div class="rv-lay">'+left+mid+'<section class="rv-right">'+tools+'<div class="rv-scroll">'+doc+'</div></section></div></div>'));
+  if (!secs.length) regPreview($("rvFile"), v);
+  // 이벤트
+  var pick = function(id){ UI.rvSel = id; UI.rvOpen = {}; renderMain(); };
+  host.querySelectorAll("[data-rv]").forEach(function(b){ b.addEventListener("click", function(){ pick(this.getAttribute("data-rv")); }); });
+  host.querySelectorAll("[data-rvp]").forEach(function(b){ b.addEventListener("click", function(){ UI.rvPage = +this.getAttribute("data-rvp"); renderMain(); }); });
+  var lqi = $("rvLQ"); lqi.addEventListener("keydown", function(e){ if (e.key === "Enter"){ UI.rvLQ = this.value; UI.rvPage = 1; renderMain(); var n = $("rvLQ"); if (n){ n.focus(); n.setSelectionRange(n.value.length, n.value.length); } } });
+  $("rvVer").addEventListener("change", function(){ pick(this.value); });
+  $("rvZm").addEventListener("click", function(){ UI.rvZoom = Math.max(70, zoom - 10); renderMain(); });
+  $("rvZp").addEventListener("click", function(){ UI.rvZoom = Math.min(160, zoom + 10); renderMain(); });
+  $("rvI1").addEventListener("click", function(){ UI.rvZoom = Math.min(160, zoom + 10); renderMain(); });
+  var al = $("rvAll"); if (al) al.addEventListener("click", function(){ UI.rvAll = !UI.rvAll; renderMain(); });
+  host.querySelectorAll("[data-rvo]").forEach(function(b){ b.addEventListener("click", function(){ var k = this.getAttribute("data-rvo"); UI.rvOpen[k] = !UI.rvOpen[k]; renderMain(); var t = $("rv-s-" + k); if (t) t.scrollIntoView({ block:"start", behavior:"smooth" }); }); });
+  host.querySelectorAll("[data-rvgo]").forEach(function(b){ b.addEventListener("click", function(){ var t = $(this.getAttribute("data-rvgo")); if (t){ t.scrollIntoView({ block:"start", behavior:"smooth" }); t.classList.add("flash"); setTimeout(function(){ t.classList.remove("flash"); }, 1200); } }); });
+  $("rvFind").addEventListener("click", function(){ UI.rvFindOn = !UI.rvFindOn; if (!UI.rvFindOn) UI.rvQ = ""; renderMain(); var q = $("rvQ"); if (q) q.focus(); });
+  var qi = $("rvQ"); if (qi) qi.addEventListener("keydown", function(e){ if (e.key === "Enter"){ UI.rvQ = this.value; renderMain(); var m = document.querySelector(".rv-paper mark"); if (m) m.scrollIntoView({ block:"center" }); var n = $("rvQ"); if (n) n.focus(); } });
+  var cb = $("rvCur"); if (cb) cb.addEventListener("click", function(){ pick(cur.id); });
+  $("rvI2").addEventListener("click", function(){ regDownload(r, v); });
+  $("rvI3").addEventListener("click", function(){ var t = v.body || ""; if (!t){ toast("복사할 본문 텍스트가 없습니다 (파일 규정)."); return; } (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ toast("본문을 복사했습니다."); }, function(){ toast("복사하지 못했습니다."); }); });
+  var printArts = function(only){
+    var html = secs.map(function(s, si){
+      var arts = s.arts.filter(function(a, ai){ return !only || only.indexOf(si + "-" + ai) >= 0; }); if (!arts.length) return "";
+      return (s.title ? '<h3>'+esc(s.title)+'</h3>' : '') + arts.map(function(a){ return '<p><b>'+esc(a.head)+'</b> '+a.lines.map(esc).join('<br>')+'</p>'; }).join("");
+    }).join("");
+    openPrintDoc(r.name, '<h1>'+esc(r.name)+'</h1><div class="sub">'+esc(rvMeta(r, v))+'</div>' + (html || '<p>본문 텍스트가 없습니다. 파일 규정은 [자료 다운로드]로 내려받아 인쇄하세요.</p>'));
+  };
+  $("rvI4").addEventListener("click", function(){ var ck = Array.prototype.map.call(host.querySelectorAll("[data-rvck]:checked"), function(c){ return c.getAttribute("data-rvck"); }); if (!ck.length){ toast("인쇄할 조문에 체크하세요."); return; } printArts(ck); });
+  $("rvI5").addEventListener("click", function(){ printArts(null); });
+  $("rvWhy").addEventListener("click", function(){
+    instModal('<h3>'+esc(r.name)+' · 제정·개정이유</h3><div class="rv-mlist">' + vers.slice().reverse().map(function(x){ return '<div><b>'+esc(x.kind)+'</b> · 시행 '+fmtD(x.effectiveAt)+(x.kind === "개정" ? ' · 개정 '+fmtD(x.revisedAt) : '')+'<p>'+esc(x.note || "(사유 메모 없음)")+'</p></div>'; }).join("") + '</div><div class="pw-btns"><button type="button" class="btn btn-out" data-x>닫기</button></div>');
+  });
+  var cmp = $("rvCmp"); if (cmp) cmp.addEventListener("click", function(){
+    var i = vers.indexOf(v), prev = i > 0 ? vers[i - 1] : vers[i + 1], o = prev, n = v;
+    if (vers.indexOf(o) > vers.indexOf(n)){ var t = o; o = n; n = t; }
+    var ol = String(o.body || "").split(/\r?\n/).map(function(x){ return x.trim(); }).filter(Boolean), nl = String(n.body || "").split(/\r?\n/).map(function(x){ return x.trim(); }).filter(Boolean);
+    var col = function(lines, other, cls){ return lines.map(function(x){ return '<p class="'+(other.indexOf(x) < 0 ? cls : '')+'">'+esc(x)+'</p>'; }).join("") || '<p class="tiny">본문 텍스트 없음 (파일 규정)</p>'; };
+    instModal('<h3>신구비교 · '+esc(r.name)+'</h3><div class="rv-cmp"><div><h4>종전 [시행 '+fmtD(o.effectiveAt)+']</h4>'+col(ol, nl, "del")+'</div><div><h4>현행 [시행 '+fmtD(n.effectiveAt)+']</h4>'+col(nl, ol, "add")+'</div></div><div class="pw-btns"><button type="button" class="btn btn-out" data-x>닫기</button></div>');
+    var m = $("instDlg"); if (m) m.querySelector(".pw-modal").style.maxWidth = "900px";
+  });
+  $("rvMap").addEventListener("click", function(){
+    instModal('<h3>규정체계도</h3><div class="rv-map">' + L.map(function(x){ var c = regCur(x), ss = c && c.body ? regParse(c.body) : []; var na = ss.reduce(function(t, s){ return t + s.arts.filter(function(a){ return a.head; }).length; }, 0);
+      return '<div class="rv-mapi'+(x.id === r.id ? ' on' : '')+'"><span class="rv-code">'+esc(x.code)+'</span><b>'+esc(x.name)+'</b><span class="tiny">'+(c ? '시행 '+fmtD(c.effectiveAt)+' · ' : '')+(ss.length ? (function(nc){ return (nc ? nc+'장 · ' : ''); })(ss.filter(function(s){ return s.title && !s.buchik; }).length)+na+'조' : '파일 규정')+' · 버전 '+(x.versions || []).length+'개</span></div>'; }).join("") + '</div><div class="pw-btns"><button type="button" class="btn btn-out" data-x>닫기</button></div>');
+  });
+}
+RENDER.FACULTY.regRule = function(){
+  var T = [["view","규정 보기"],["manage","규정 등록 · 관리"]];
+  if (!T.some(function(t){ return t[0] === UI.rgMode; })) UI.rgMode = "view";
+  if (UI.rgMode === "manage"){ regManageScreen(); var hb = pbody(); hb.insertBefore(tabsBar(T, UI.rgMode, function(t){ UI.rgMode = t; renderMain(); }), hb.firstChild); return; }
+  pageShell("현장실습 교육 운영, 관리 규정", "", "");
+  var host = pbody();
+  host.appendChild(tabsBar(T, UI.rgMode, function(t){ UI.rgMode = t; renderMain(); }));
+  regViewer(host);
+};
 RENDER.FACULTY.manualStatus = function(){ guideDistScreen(); };
 RENDER.FACULTY.regDist = function(){ guideDistScreen(); };
 
@@ -8580,7 +8747,7 @@ function realGet(key){
   }
 }
 /* 권한표가 서버에 저장된 뒤에 새로 생긴 화면 — [역할, 권한 키] */
-var RBAC_NEW = ["faculty.home","faculty.ops","faculty.ops.apply","faculty.ops.apply.status","faculty.ops.apply.selection","faculty.ops.apply.insts","faculty.ops.apply.codes","faculty.ops.regs","faculty.ops.regs.rule","faculty.ops.regs.dist","faculty.ops.docs","faculty.ops.docs.minutes","faculty.ops.docs.prepplan","faculty.ops.docs.prepplan.plan","faculty.ops.docs.prepplan.material","faculty.ops.docs.prepplan.ops","faculty.ops.docs.prepresult","faculty.ops.docs.prepresult.manual","faculty.ops.docs.etc","faculty.field","faculty.field.inst","faculty.field.monitor","faculty.field.visit","faculty.stat","faculty.stat.attend","faculty.stat.kpi","faculty.stat.grades","faculty.stat.survey","faculty.auth","faculty.auth.accounts"].map(function(k){ return ["FACULTY", k]; }).concat(["student.guide.operation.rule","student.ready","student.ready.goal","student.ready.prep","student.ready.docs"].map(function(k){ return ["STUDENT", k]; })).concat([["STAFF","staff.institutions"],["STAFF","staff.documents.students"],["STAFF","staff.instview"],["STAFF","staff.documents.verified"],["STAFF","staff.documents.formfiles"],["ADMIN","admin.rbac"],["STUDENT","student.ready.inst"],["LEAD","lead.inbox"],["FACULTY","faculty.mou"],["FACULTY","faculty.mou.status"],["FACULTY","faculty.mou.docs"],["FACULTY","faculty.stat.kpi.sum"],["FACULTY","faculty.stat.kpi.ops"],["STAFF","staff.prepedu"],["STAFF","staff.mou"],["STAFF","staff.mou.status"],["STAFF","staff.mou.docs"]]);
+var RBAC_NEW = ["faculty.home","faculty.ops","faculty.ops.apply","faculty.ops.apply.status","faculty.ops.apply.selection","faculty.ops.apply.insts","faculty.ops.apply.codes","faculty.ops.regs","faculty.ops.regs.rule","faculty.ops.docs","faculty.ops.docs.minutes","faculty.ops.docs.prepplan","faculty.ops.docs.prepplan.plan","faculty.ops.docs.prepplan.material","faculty.ops.docs.prepplan.ops","faculty.ops.docs.prepresult","faculty.ops.docs.prepresult.manual","faculty.ops.docs.etc","faculty.field","faculty.field.inst","faculty.field.monitor","faculty.field.visit","faculty.stat","faculty.stat.attend","faculty.stat.kpi","faculty.stat.grades","faculty.stat.survey","faculty.auth","faculty.auth.accounts"].map(function(k){ return ["FACULTY", k]; }).concat(["student.guide.operation.rule","student.ready","student.ready.goal","student.ready.prep","student.ready.docs"].map(function(k){ return ["STUDENT", k]; })).concat([["STAFF","staff.institutions"],["STAFF","staff.documents.students"],["STAFF","staff.instview"],["STAFF","staff.documents.verified"],["STAFF","staff.documents.formfiles"],["ADMIN","admin.rbac"],["STUDENT","student.ready.inst"],["LEAD","lead.inbox"],["FACULTY","faculty.mou"],["FACULTY","faculty.mou.status"],["FACULTY","faculty.mou.docs"],["FACULTY","faculty.stat.kpi.sum"],["FACULTY","faculty.stat.kpi.ops"],["STAFF","staff.mou"],["STAFF","staff.mou.status"],["STAFF","staff.mou.docs"]]);
 var RBAC_AUTO = RBAC_NEW.map(function(n){ return n[0] + ":" + n[1]; });   // 새로 설치한 사이트는 이미 켜진 상태
 function realSet(key, v){
   switch (key){

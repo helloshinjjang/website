@@ -880,6 +880,9 @@ window.APP_CONFIG = {
   .rv-a { display:flex; gap:12px; padding:8px 4px; border-radius:8px; transition:background .4s; } .rv-a.flash { background:#FFF3C4; }
   .rv-ck { padding-top:3px; } .rv-ck input { width:17px; height:17px; accent-color:#C99A00; }
   .rv-at { flex:1; } .rv-at b { color:#2E2A1F; } .rv-at p { margin:2px 0 0; } .rv-at p.p1 { padding-left:12px; } .rv-at p.p2 { padding-left:26px; }
+  .rv-rd { display:inline-block; margin-top:4px; font-size:11px; font-weight:700; color:#9A8B62; } .rv-rd.ok { color:#2F8F74; }
+  .rv-prog { margin-left:10px; font-size:12px; font-weight:800; color:#6E5200; background:#FFF3C4; border-radius:99px; padding:2px 10px; }
+  .rv-read { display:flex; align-items:center; justify-content:flex-end; gap:10px; border-top:1px solid #EEE7D2; margin-top:18px; padding-top:14px; }
   .rv-paper mark { background:#FBDD74; padding:0 1px; border-radius:2px; }
   .rv-mlist > div { border-top:1px solid #EEE7D2; padding:8px 0; font-size:13px; } .rv-mlist p { margin:4px 0 0; color:#4A5560; white-space:pre-wrap; }
   .rv-cmp { display:grid; grid-template-columns:1fr 1fr; gap:12px; max-height:60vh; overflow:auto; font-size:12.5px; } .rv-cmp h4 { font-size:13px; margin:0 0 6px; } .rv-cmp p { margin:0 0 4px; padding:2px 6px; border-radius:4px; }
@@ -7131,44 +7134,10 @@ function regDownload(r, v){
 
 /* 학생 화면 · 실습 운영 안내 › 현장실습 교육 운영, 관리 규정 (학생용) — 국가법령정보센터처럼: 왼쪽 목록 · 오른쪽 본문 · 위 다운로드 */
 function regStudentView(host, s){
-  var L = regList();
-  if (!L.length){ host.appendChild(h(card("현장실습 교육 운영, 관리 규정 (학생용)", "", '<p class="tiny">아직 등록된 규정이 없습니다. 지도교수가 규정을 올리면 여기에 표시됩니다.</p>'))); return; }
-  if (!L.some(function(r){ return r.id === UI.rgSel; })){ UI.rgSel = L[0].id; UI.rgVer = null; }
-  var ex = stuExtra(s.id), rd = ex.regRead || {}, need = regNeedIds(), nRead = regReadCount(s.id), sst = regSignState(s.id);
-  var r = L.filter(function(x){ return x.id === UI.rgSel; })[0], vers = regVers(r), cur = regCur(r);
-  var v = vers.filter(function(x){ return x.id === UI.rgVer; })[0] || cur;
-  var side = '<div class="rg-side-h"><b>규정집 목록</b><span class="tiny">읽음 '+nRead+' / '+need.length+'</span></div>' + L.map(function(x){
-    var c = regCur(x), read = c && rd[c.id], old = !read && Object.keys(rd).some(function(id){ return (x.versions || []).some(function(y){ return y.id === id; }); });
-    return '<button type="button" class="rg-item'+(x.id === r.id ? ' on' : '')+'" data-rg="'+esc(x.id)+'"><span class="rg-code">'+esc(x.code)+'</span><b>'+esc(x.name)+'</b>' +
-      '<span class="tiny">'+(c ? '시행 '+fmtD(c.effectiveAt) : '등록 준비 중')+' · '+(read ? '<span style="color:#8C6A00">✓ 읽음</span>' : old ? '<span style="color:#A1521B">개정됨 · 다시 읽기</span>' : '읽지 않음')+'</span></button>';
-  }).join("") + '<div class="rg-sigbox">'+badge(REG_SIGN_ST, sst.st)+(sst.sig ? '<div class="tiny" style="margin-top:4px">서명일 '+esc(fmtD(sst.sig.signedAt))+'</div>' : '')+'</div>';
-  var main = '';
-  if (!v) main = '<div class="rg-top"><h3>'+esc(r.name)+'</h3></div><div class="rg-doc"><p class="tiny">아직 올라온 규정 파일이 없습니다.</p></div>';
-  else {
-    var vst = regVerState(r, v);
-    main = '<div class="rg-top"><div class="rg-tt"><span class="rg-code">'+esc(r.code)+'</span><h3>'+esc(r.name)+'</h3>'+regVerBadge(vst)+'</div>' +
-      '<div class="rg-meta">제정 <b>'+fmtD(r.enactedAt)+'</b>'+(v.kind === "개정" ? ' · 개정 <b>'+fmtD(v.revisedAt)+'</b>' : '')+' · 시행 <b>'+fmtD(v.effectiveAt)+'</b>'+(v.note ? ' · '+esc(v.note) : '')+'</div>' +
-      '<div class="rg-tools"><label class="tiny">연혁 <select class="cell" id="rgVer">' + vers.slice().reverse().map(function(x){
-        return '<option value="'+esc(x.id)+'"'+(x.id === v.id ? ' selected' : '')+'>'+fmtD(x.effectiveAt)+' 시행 ('+esc(x.kind)+') · '+regVerState(r, x)+'</option>'; }).join("") + '</select></label>' +
-      '<span class="sp"></span><button type="button" class="btn btn-sm btn-teal" id="rgDown">⬇ 자료 다운로드</button>' + (v.body ? '<button type="button" class="btn btn-sm btn-out" id="rgPrn">인쇄</button>' : '') + '</div></div>' +
-      '<div class="rg-doc" id="rgDoc"></div>' +
-      '<div class="rg-end">' + (v.id !== (cur && cur.id) ? '<span class="tiny">'+esc(vst)+' 버전은 열람만 할 수 있습니다. 읽음 확인은 현행 버전에서 합니다.</span>'
-        : rd[v.id] ? '<span class="badge b-teal">✓ 읽음 · '+esc(fmtDT(rd[v.id]))+'</span>'
-        : '<span class="tiny">규정을 끝까지 읽은 뒤 눌러 주세요.</span><button type="button" class="btn btn-sm btn-grad" id="rgRead">끝까지 읽었습니다</button>') + '</div>';
-  }
-  var lay = h('<div class="rg-lay"><aside class="card rg-side">'+side+'</aside><section class="card rg-main">'+main+'</section></div>');
-  host.appendChild(lay);
-  if (v) regPreview($("rgDoc"), v);
-  lay.querySelectorAll("[data-rg]").forEach(function(b){ b.addEventListener("click", function(){ UI.rgSel = this.getAttribute("data-rg"); UI.rgVer = null; renderMain(); }); });
-  var vs = $("rgVer"); if (vs) vs.addEventListener("change", function(){ UI.rgVer = this.value; renderMain(); });
-  var dn = $("rgDown"); if (dn) dn.addEventListener("click", function(){ regDownload(r, v); });
-  var pn = $("rgPrn"); if (pn) pn.addEventListener("click", function(){ openPrintDoc(r.name, '<h1>'+esc(r.name)+'</h1><div class="sub">제정 '+fmtD(r.enactedAt)+(v.kind === "개정" ? ' · 개정 '+fmtD(v.revisedAt) : '')+' · 시행 '+fmtD(v.effectiveAt)+'</div><div class="pre">'+esc(v.body)+'</div>'); });
-  var rb = $("rgRead"); if (rb) rb.addEventListener("click", function(){
-    ex.regRead = ex.regRead || {}; ex.regRead[v.id] = nowISO(); DB.studentExtra[s.id] = ex;
-    var next = L.filter(function(x){ var c = regCur(x); return c && !ex.regRead[c.id]; })[0];
-    if (next){ UI.rgSel = next.id; UI.rgVer = null; }
-    renderMain(); toast(next ? "읽음으로 표시했습니다. 다음 규정: " + next.name : "모든 규정을 읽었습니다. 아래에서 서명해 주세요.");
-  });
+  var hd = document.querySelector("#main .page-hd h2"); if (hd) hd.textContent = "현장실습 교육 운영, 관리 규정";
+  regViewer(host, { stu:s });
+  if (!regList().length) return;
+  var ex = stuExtra(s.id), need = regNeedIds(), nRead = regReadCount(s.id), sst = regSignState(s.id);
   // 서명 — 모든 규정(현행)을 읽으면 서명
   var sigBody;
   if (sst.st === "SIGNED") sigBody = sigBlock(sst.sig) + '<p class="tiny" style="margin-top:6px">서명 날짜: <b>'+esc(fmtD(sst.sig.signedAt))+'</b> · 서명한 규정 '+(sst.sig.versions || []).length+'건</p>';
@@ -7353,9 +7322,10 @@ function regParse(t){
 function rvMeta(r, v){ return "[시행 " + fmtD(v.effectiveAt) + "] [" + r.code + ", " + (v.kind === "개정" ? fmtD(v.revisedAt) + ", 개정" : fmtD(r.enactedAt || v.effectiveAt) + ", 제정") + "]"; }
 function rvTag(r, v){ var st = regVerState(r, v); return '<span class="rv-tag '+(st === "현행" ? "cur" : st === "시행 예정" ? "fut" : "old")+'">'+(st === "현행" ? "현행" : st === "시행 예정" ? "예정" : "구")+'</span>'; }
 function rvEsc(s, q){ var e = esc(s); if (!q) return e; var k = esc(q).replace(/[.*+?^${}()|[\]\\]/g, "\\$&"); return e.replace(new RegExp(k, "g"), '<mark>$&</mark>'); }
-function regViewer(host){
-  var L = regList(true);
-  if (!L.length){ host.appendChild(h(card("현장실습 교육 운영, 관리 규정", "", '<div class="empty">등록된 규정이 없습니다. [규정 등록 · 관리] 탭에서 규정을 추가하세요.</div>'))); return; }
+function regViewer(host, opt){
+  opt = opt || {}; var stu = opt.stu, rd = stu ? (stuExtra(stu.id).regRead || {}) : {};
+  var L = stu ? regList() : regList(true);
+  if (!L.length){ host.appendChild(h(card("현장실습 교육 운영, 관리 규정", "", '<div class="empty">'+(stu ? '아직 등록된 규정이 없습니다. 지도교수가 규정을 올리면 여기에 표시됩니다.' : '등록된 규정이 없습니다. [규정 등록 · 관리] 탭에서 규정을 추가하세요.')+'</div>'))); return; }
   // 왼쪽 목록: 규정 × 버전 (최신 시행일 순)
   var items = [];
   L.forEach(function(r){ regVers(r).slice().reverse().forEach(function(v){ items.push({ r:r, v:v }); }); });
@@ -7368,13 +7338,13 @@ function regViewer(host){
   var pageItems = shown.slice((UI.rvPage - 1) * PER, UI.rvPage * PER);
   var zoom = UI.rvZoom || 100, dq = (UI.rvQ || "").trim(), secs = v.body ? regParse(v.body) : [];
   UI.rvOpen = UI.rvOpen || {};
-  var top = '<div class="rv-top"><div class="rv-crumb">🏠 <span>›</span> 내규 · 지침 <span>›</span> <b>현행 규정</b></div><div class="rv-tbtns">' +
+  var top = '<div class="rv-top"><div class="rv-crumb">🏠 <span>›</span> '+(stu ? '실습 운영 안내 <span>›</span> 운영 안내' : '내규 · 지침')+' <span>›</span> <b>현행 규정</b>'+(stu ? ' <span class="rv-prog">읽음 '+regReadCount(stu.id)+' / '+regNeedIds().length+'</span>' : '')+'</div><div class="rv-tbtns">' +
     '<button type="button" class="rv-btn" id="rvWhy">제정·개정이유</button><button type="button" class="rv-btn" id="rvCmp"'+(vers.length < 2 ? ' disabled title="비교할 이전 버전이 없습니다"' : '')+'>신구비교</button><button type="button" class="rv-btn" id="rvMap">규정체계도</button>' +
     '<span class="rv-lb">연혁</span><select class="rv-sel" id="rvVer">'+vers.slice().reverse().map(function(x){ return '<option value="'+esc(x.id)+'"'+(x.id === v.id ? ' selected' : '')+'>'+(regVerState(r, x) === "현행" ? "[현행] " : "")+esc(r.name)+' [시행 '+fmtD(x.effectiveAt)+']</option>'; }).join("")+'</select>' +
     '<span class="rv-zoom"><button type="button" id="rvZm">−</button><span>'+zoom+'%</span><button type="button" id="rvZp">+</button></span></div></div>';
   var left = '<aside class="rv-left"><div class="rv-ls"><b>결과내검색</b><div class="rv-in"><input id="rvLQ" placeholder="검색어를 입력하세요." value="'+esc(lq)+'"><span>⌕</span></div></div>' +
     '<div class="rv-list">' + (pageItems.length ? pageItems.map(function(x){
-      return '<button type="button" class="rv-li'+(x.v.id === v.id ? ' on' : '')+'" data-rv="'+esc(x.v.id)+'"><span class="rv-ln">'+rvTag(x.r, x.v)+' <b>'+rvEsc(x.r.name, lq)+'</b><span class="rv-ext">↗</span></span><span class="rv-lm">'+esc(rvMeta(x.r, x.v))+'</span></button>';
+      return '<button type="button" class="rv-li'+(x.v.id === v.id ? ' on' : '')+'" data-rv="'+esc(x.v.id)+'"><span class="rv-ln">'+rvTag(x.r, x.v)+' <b>'+rvEsc(x.r.name, lq)+'</b><span class="rv-ext">↗</span></span><span class="rv-lm">'+esc(rvMeta(x.r, x.v))+'</span>'+(stu && regCur(x.r) && regCur(x.r).id === x.v.id ? '<span class="rv-rd'+(rd[x.v.id] ? ' ok' : '')+'">'+(rd[x.v.id] ? '✓ 읽음' : '읽지 않음')+'</span>' : '')+'</button>';
     }).join("") : '<p class="tiny" style="padding:14px">검색 결과가 없습니다.</p>') + '</div>' +
     '<div class="rv-pg"><button type="button" data-rvp="1"'+(UI.rvPage === 1 ? ' disabled' : '')+'>«</button><button type="button" data-rvp="'+(UI.rvPage - 1)+'"'+(UI.rvPage === 1 ? ' disabled' : '')+'>‹ 이전</button>' +
     '<button type="button" data-rvp="'+(UI.rvPage + 1)+'"'+(UI.rvPage === pages ? ' disabled' : '')+'>다음 ›</button><button type="button" data-rvp="'+pages+'"'+(UI.rvPage === pages ? ' disabled' : '')+'>»</button>' +
@@ -7393,6 +7363,8 @@ function regViewer(host){
       : '<p class="tiny" style="margin-top:14px">이 버전은 본문 텍스트 없이 파일로 올라와 목차가 없습니다. 오른쪽에서 파일 내용을 확인하세요.</p>') + '</section>';
   var tools = '<div class="rv-tools"><button type="button" class="rv-find" id="rvFind">⌕ 화면내 검색</button>' + (UI.rvFindOn ? '<input class="rv-fin" id="rvQ" placeholder="본문에서 찾을 말" value="'+esc(dq)+'">' : '') +
     '<div class="rv-icons"><button type="button" title="크게 보기" id="rvI1">⊕</button><button type="button" title="자료 다운로드" id="rvI2">⤓</button><button type="button" title="본문 복사" id="rvI3">⧉</button><button type="button" title="선택 조문 인쇄" id="rvI4">☑</button><button type="button" title="전체 인쇄" id="rvI5">⎙</button></div></div>';
+  var rvReadBox = !stu ? '' : '<div class="rv-read">' + (v.id !== (cur && cur.id) ? '<span class="tiny">'+esc(regVerState(r, v))+' 버전은 열람만 할 수 있습니다. 읽음 확인은 현행 버전에서 합니다.</span>'
+    : rd[v.id] ? '<span class="badge b-teal">✓ 읽음 · '+esc(fmtDT(rd[v.id]))+'</span>' : '<span class="tiny">규정을 끝까지 읽은 뒤 눌러 주세요.</span><button type="button" class="btn btn-grad" id="rgRead">끝까지 읽었습니다</button>') + '</div>';
   var doc = '<div class="rv-paper" style="font-size:'+(zoom / 100 * 14)+'px"><h2 class="rv-dt">'+esc(r.name)+'</h2><div class="rv-dm">'+esc(rvMeta(r, v))+'</div>' +
     (cur && cur.id !== v.id ? '<div style="text-align:center"><button type="button" class="rv-curbtn" id="rvCur">현재 시행 규정 확인</button></div>' : '<div style="text-align:center"><span class="rv-curbtn on">현재 시행 규정</span></div>') +
     (v.note ? '<div class="rv-note">'+esc(v.kind)+' 사유 · '+esc(v.note)+'</div>' : '') + '<div class="rv-hr"></div>' +
@@ -7402,7 +7374,7 @@ function regViewer(host){
         return '<div class="rv-a" id="rv-a-'+si+'-'+ai+'"><label class="rv-ck"><input type="checkbox" data-rvck="'+si+'-'+ai+'"></label><div class="rv-at">' +
           (a.head ? '<b>'+rvEsc(a.head, dq)+'</b> ' : '') + rvEsc(first, dq) + rest.map(function(x){ return '<p class="'+(/^[①-⑳]/.test(x) ? 'p1' : /^\d+\./.test(x) ? 'p2' : '')+'">'+rvEsc(x, dq)+'</p>'; }).join("") + '</div></div>';
       }).join("");
-    }).join("") : '<div id="rvFile"></div>') + '</div>';
+    }).join("") : '<div id="rvFile"></div>') + rvReadBox + '</div>';
   host.appendChild(h('<div class="rv">'+top+'<div class="rv-lay">'+left+mid+'<section class="rv-right">'+tools+'<div class="rv-scroll">'+doc+'</div></section></div></div>'));
   if (!secs.length) regPreview($("rvFile"), v);
   // 이벤트
@@ -7420,6 +7392,12 @@ function regViewer(host){
   $("rvFind").addEventListener("click", function(){ UI.rvFindOn = !UI.rvFindOn; if (!UI.rvFindOn) UI.rvQ = ""; renderMain(); var q = $("rvQ"); if (q) q.focus(); });
   var qi = $("rvQ"); if (qi) qi.addEventListener("keydown", function(e){ if (e.key === "Enter"){ UI.rvQ = this.value; renderMain(); var m = document.querySelector(".rv-paper mark"); if (m) m.scrollIntoView({ block:"center" }); var n = $("rvQ"); if (n) n.focus(); } });
   var cb = $("rvCur"); if (cb) cb.addEventListener("click", function(){ pick(cur.id); });
+  var rb = $("rgRead"); if (rb) rb.addEventListener("click", function(){
+    var ex = stuExtra(stu.id); ex.regRead = ex.regRead || {}; ex.regRead[v.id] = nowISO(); DB.studentExtra[stu.id] = ex;
+    var next = L.filter(function(x){ var c = regCur(x); return c && !ex.regRead[c.id]; })[0];
+    if (next){ UI.rvSel = regCur(next).id; UI.rvOpen = {}; }
+    renderMain(); toast(next ? "읽음으로 표시했습니다. 다음 규정: " + next.name : "모든 규정을 읽었습니다. 아래에서 서명해 주세요.");
+  });
   $("rvI2").addEventListener("click", function(){ regDownload(r, v); });
   $("rvI3").addEventListener("click", function(){ var t = v.body || ""; if (!t){ toast("복사할 본문 텍스트가 없습니다 (파일 규정)."); return; } (navigator.clipboard ? navigator.clipboard.writeText(t) : Promise.reject()).then(function(){ toast("본문을 복사했습니다."); }, function(){ toast("복사하지 못했습니다."); }); });
   var printArts = function(only){

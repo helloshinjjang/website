@@ -8,7 +8,7 @@
 window.APP_CONFIG = {
   supabaseUrl: "https://dozzaxqqeimsvpimjaqq.supabase.co",        // 예: "https://abcdefgh.supabase.co"
   supabaseAnonKey: "sb_publishable_77nqQ6wymU180boo-08B6g_EvFyC8_Y",    // Supabase › Project Settings › API › anon public 키
-  schoolName: "연세대학교"
+  schoolName: "보건대학교"
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
@@ -952,6 +952,10 @@ window.APP_CONFIG = {
     .sb-nav { min-height: 0; overscroll-behavior: contain; scrollbar-width: thin; scrollbar-color: #E6CF85 transparent; }
     .sb-nav::-webkit-scrollbar { width: 6px; } .sb-nav::-webkit-scrollbar-thumb { background: #E6CF85; border-radius: 99px; }
   }
+
+  /* ── 팝업 창: 화면보다 길면 안에서 스크롤, 아래 버튼(취소 · 저장)은 항상 보이게 ── */
+  .pw-modal { max-height: calc(100vh - 32px); max-height: calc(100dvh - 32px); overflow-y: auto; overscroll-behavior: contain; }
+  .pw-modal .pw-btns { position: sticky; bottom: -24px; background: #fff; margin: 12px -24px -24px; padding: 12px 24px 18px; border-top: 1px solid #EEE7D2; z-index: 2; }
 </style>
 <script>
   window.onerror = function (msg, u, line, col) {
@@ -7799,6 +7803,7 @@ function selTableFile(y, R){
 }
 function instSelectScreen(){
   var y0 = TODAY.slice(0, 4), years = {}; years[y0] = 1;
+  for (var yy = 2024, yEnd = Math.max(Number(y0), new Date().getFullYear()) + 10; yy <= yEnd; yy++) years[String(yy)] = 1;   // 앞으로 10년까지 미리 고를 수 있음
   Object.keys(selDoc().rows).forEach(function(k){ years[selDoc().rows[k].year] = 1; }); (UI.selYears || []).forEach(function(y){ years[y] = 1; });
   var ys = Object.keys(years).sort().reverse(); if (!years[UI.selY]) UI.selY = y0;
   var y = UI.selY, R = selRows(y), edit = instCanEdit();
@@ -9295,6 +9300,23 @@ function realStudentDocs(){
       toast("운영 기간을 저장했습니다.");
     }); });
   };
+})();
+
+/* ---------- 모든 날짜 칸: 연도 범위 2000 ~ 2099 (실습 기간 · 오늘 이전처럼 일부러 정한 범위는 그대로) ---------- */
+(function(){
+  var MIN = { date:"2000-01-01", "datetime-local":"2000-01-01T00:00", month:"2000-01" },
+      MAX = { date:"2099-12-31", "datetime-local":"2099-12-31T23:59", month:"2099-12" };
+  function fix(root){
+    if (!root || !root.querySelectorAll) return;
+    var list = root.matches && root.matches("input") ? [root] : root.querySelectorAll('input[type="date"],input[type="datetime-local"],input[type="month"]');
+    Array.prototype.forEach.call(list, function(el){
+      var t = el.type; if (!MAX[t]) return;
+      if (!el.getAttribute("min")) el.setAttribute("min", MIN[t]);
+      if (!el.getAttribute("max")) el.setAttribute("max", MAX[t]);
+    });
+  }
+  function start(){ fix(document.body); new MutationObserver(function(ms){ ms.forEach(function(m){ Array.prototype.forEach.call(m.addedNodes, function(n){ if (n.nodeType === 1) fix(n); }); }); }).observe(document.body, { childList:true, subtree:true }); }
+  if (document.body) start(); else document.addEventListener("DOMContentLoaded", start);
 })();
 
 /* 설정 칸은 있는데 비어 있으면 로그인 화면에 안내 */

@@ -8,7 +8,7 @@
 window.APP_CONFIG = {
   supabaseUrl: "https://dozzaxqqeimsvpimjaqq.supabase.co",        // 예: "https://abcdefgh.supabase.co"
   supabaseAnonKey: "sb_publishable_77nqQ6wymU180boo-08B6g_EvFyC8_Y",    // Supabase › Project Settings › API › anon public 키
-  schoolName: "보건대학교"
+  schoolName: "연세대학교"
 };
 </script>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js"></script>
@@ -840,6 +840,8 @@ window.APP_CONFIG = {
   .mou-nm { display:flex; align-items:center; gap:4px; } .mou-nm input { min-width:180px; }
   tr.mou-sub td { background:#FFF9E3; border-top:1px solid #F3DE95; } tr.mou-tot td { background:#FFF2C2; border-top:2px solid #8C6A00; font-size:13.5px; }
   td.mou-empty { color:#9AA3AB; }
+  .mf-row { display:flex; align-items:center; gap:12px; padding:10px 0; border-top:1px solid #F7F3E6; flex-wrap:wrap; } .mf-k { flex:none; width:82px; font-size:12.5px; font-weight:800; color:#6E5200; }
+  .mf-new { display:flex; gap:8px; align-items:center; flex-wrap:wrap; margin-bottom:12px; padding:12px; background:#FFFBEA; border:1px dashed #E6CF85; border-radius:12px; }
   /* ── 규정 화면 (법령 화면 구성) ── */
   .rv { background:#fff; border:1px solid #EEE7D2; border-radius:16px; overflow:hidden; }
   .rv-top { display:flex; align-items:center; justify-content:space-between; gap:10px; flex-wrap:wrap; padding:10px 14px; border-bottom:1px solid #EEE7D2; }
@@ -1264,10 +1266,7 @@ DB.guide = {
   student: [
     "현장실습 기간: 2025학번까지 3주 120시간, 2026학번(2주기 인증 시작 학번)부터 4주 160시간 이상 이수 필수.",
     "출결: 지각·조퇴 3회는 결석 1회로 산정. 무단결석 시 실습 미이수 처리될 수 있음.",
-    "실습일지·업무수행일지는 실습일 당일 또는 익일까지 작성·제출. 제출 후에는 수정 불가(잠금).",
-    "일지는 현장 실습 교육 담당자의 결재로 승인되며, 지도교수는 매회 승인하지 않고 진행 상황을 조회·모니터링합니다.",
-    "실습 종료 후 소감문을 포함한 실습 종료 보고서를 제출합니다.",
-    "현장실습 지침에 의거 최종 실습기관의 선정과 유지는 학과운영위원회에서 결정합니다."
+    "실습일지·업무수행일지는 실습일 당일 또는 익일까지 작성·제출. 제출 후에는 수정 불가(잠금)."
   ],
   // 필수 이수 과목 — 교과과정표에서 * 표시된 과목 (보건의료정보관리사 국가면허시험 응시 필수)
   prereqCourses: [
@@ -1594,7 +1593,7 @@ var NAV = {
           { id:"prepops", label:"준비 교육 운영 현황" }
         ]},
         { id:"grp_fac_prepres", label:"현장실습 준비교육 운영 실적 자료", children:[
-          { id:"manualStatus", label:"지침서 제공 현황" }
+          { id:"manualStatus", label:"지침서" }
         ]},
         { id:"docEtc", label:"기타" }
       ]}
@@ -2012,7 +2011,7 @@ var PERM_CATALOG = [
          { key:"faculty.ops.docs.prepplan.material", label:"준비 교육 자료" },
          { key:"faculty.ops.docs.prepplan.ops", label:"준비 교육 운영 현황", desc:"오프라인 사전교육 운영실적·참석 확인 — 인증 6.2.1 다)" }]},
        { key:"faculty.ops.docs.prepresult", label:"현장실습 준비교육 운영 실적 자료", children:[
-         { key:"faculty.ops.docs.prepresult.manual", label:"지침서 제공 현황", desc:"제공 내역 · 규정 열람 서명부" }]},
+         { key:"faculty.ops.docs.prepresult.manual", label:"지침서", desc:"[지침서 제공 현황] 제공 내역 · 규정 열람 서명부 / [학생 지침서] 지침서 파일 · 학생 제출 · 전자서명" }]},
        { key:"faculty.ops.docs.etc", label:"기타" }]}]},
    { key:"faculty.field", label:"현장 지도 및 모니터링", children:[
      { key:"faculty.field.inst", label:"기관 정보", desc:"학교 행정팀 [기관 정보]와 같은 화면 · 기관 정보 · 배정 학생 탭만 (보기)" },
@@ -2236,11 +2235,7 @@ RENDER.STUDENT.guide = function(){
   } else if (sub === "rule"){
     regStudentView(host, s);
   } else if (sub === "manual"){
-    host.appendChild(h(card("운영 안내 · 현장실습 지침서 (학생용)","",
-      '<ul style="font-size:13px;line-height:1.9;padding-left:2px">' + DB.guide.student.map(function(x){ return '<li>• '+esc(x)+'</li>'; }).join("") + '</ul>' +
-      '<div style="margin-top:10px"><b class="tiny">작성 사례</b>' + DB.guide.cases.map(function(cs){
-        return '<div style="margin-top:8px"><b style="font-size:13px">'+esc(cs.title)+'</b><div style="white-space:pre-wrap;font-size:12px;color:#3B4650;margin-top:4px">'+esc(cs.body)+'</div></div>';
-      }).join("") + '</div>')));
+    manualStudentView(host, s);
   } else if (hb){
     host.appendChild(h(card("현장실습 안내서 · "+hb.title,"", '<div style="white-space:pre-wrap;font-size:13px;line-height:1.8;color:#2F3A44">'+esc(hb.body)+'</div>')));
     if (sub === "trouble"){
@@ -7438,7 +7433,13 @@ RENDER.FACULTY.regRule = function(){
   host.appendChild(tabsBar(T, UI.rgMode, function(t){ UI.rgMode = t; renderMain(); }));
   regViewer(host);
 };
-RENDER.FACULTY.manualStatus = function(){ guideDistScreen(); };
+RENDER.FACULTY.manualStatus = function(){
+  var T = [["dist","지침서 제공 현황"],["stu","학생 지침서"]];
+  if (!T.some(function(t){ return t[0] === UI.msTab; })) UI.msTab = "dist";
+  if (UI.msTab === "stu") RENDER.FACULTY.stuManual(); else guideDistScreen();
+  var hd = document.querySelector("#main .page-hd h2"); if (hd) hd.textContent = "지침서";
+  var hb = pbody(); hb.insertBefore(tabsBar(T, UI.msTab, function(t){ UI.msTab = t; renderMain(); }), hb.firstChild);
+};
 RENDER.FACULTY.regDist = function(){ guideDistScreen(); };
 
 /* ---------------- 회의록 · 준비 교육 계획 현황 · 기타 (설명 글 + 여러 파일) ----------------
@@ -7974,6 +7975,128 @@ RENDER.STAFF.mouDocs = function(){ boardScreen("mouDocs"); };
 RENDER.FACULTY.mou = function(){ RENDER.STAFF.mou(); };
 RENDER.FACULTY.mouDocs = function(){ boardScreen("mouDocs"); };
 /* 학교 행정 · 기타 › 준비 교육 — 지도교수 [준비 교육 자료]와 같은 화면 · 같은 데이터 (동영상 링크 등록 · 이수 현황) */
+/* ============================================================ *
+ *  지침서 파일 — 교수 [준비 교육 자료] 맨 위에서 파일을 올리면 학생 [현장실습 지침서 (학생용)]에 표시,
+ *  학생은 내려받아 작성한 파일을 제출하고 교수는 같은 곳에서 제출 파일을 확인
+ *  DB.manualFiles = { items:{ id:{ id, title, desc, file, at, by } } }   (공용 문서)
+ *  studentExtra.manualSub = { 파일id:{ files:[{ name, size, at, key | url }], at } }
+ * ============================================================ */
+function mfDoc(){ if (!DB.manualFiles || typeof DB.manualFiles !== "object" || !DB.manualFiles.items) DB.manualFiles = { items:{} }; return DB.manualFiles; }
+function mfList(){ var d = mfDoc(); return Object.keys(d.items).map(function(k){ return d.items[k]; }).sort(function(a, b){ return String(a.at || "").localeCompare(String(b.at || "")); }); }
+function mfSubOf(sid, id){ return ((stuExtra(sid).manualSub || {})[id]) || null; }
+async function mfUpload(id, f){
+  if (REAL && RS.me){ var key = "manual." + id + "." + Date.now().toString(36) + Math.random().toString(36).slice(2, 5); await realUpload(f, key); return { name:f.name, size:f.size, at:taskNow(), key:key }; }
+  return { name:f.name, size:f.size, at:taskNow(), url:URL.createObjectURL(f) };
+}
+var MANUAL_TEXTS = [
+  "현장실습 기간: 2025학번까지 3주 120시간, 2026학번(2주기 인증 시작 학번)부터 4주 160시간 이상 이수 필수.",
+  "출결: 지각·조퇴 3회는 결석 1회로 산정. 무단결석 시 실습 미이수 처리될 수 있음.",
+  "실습일지·업무수행일지는 실습일 당일 또는 익일까지 작성·제출. 제출 후에는 수정 불가(잠금)."
+];
+
+/* 학생 · 현장실습 지침서 (학생용) */
+function manualStudentView(host, s){
+  var keep = MANUAL_TEXTS;
+  host.appendChild(h(card("운영 안내 · 현장실습 지침서 (학생용)", "", '<ul style="font-size:13px;line-height:1.9;padding-left:2px">' + keep.map(function(x){ return '<li>• '+esc(x)+'</li>'; }).join("") + '</ul>')));
+  var L = mfList(), ex = stuExtra(s.id); ex.manualSub = ex.manualSub || {};
+  if (!L.length) host.appendChild(h(card("지침서 파일", "", '<p class="tiny">아직 지도교수가 올린 지침서 파일이 없습니다.</p>')));
+  L.forEach(function(it, i){
+    var sub = ex.manualSub[it.id] || { files:[] }, n = (sub.files || []).length, id = esc(it.id);
+    host.appendChild(h(card((i + 1) + ". " + (it.title || (it.file && it.file.file_name) || "지침서 파일"), n ? '<span class="badge b-teal">제출 완료</span>' : '<span class="badge b-amber">미제출</span>',
+      (it.desc ? '<div class="tk-desc" style="margin:0 0 12px">'+esc(it.desc)+'</div>' : '') +
+      '<div class="mf-row"><span class="mf-k">① 내려받기</span>' + (it.file ? '<button type="button" class="btn btn-sm btn-teal" data-mfd="'+id+'">⬇ '+esc(it.file.file_name)+'</button>' : '<span class="tiny mu-t">파일 없음</span>') + '<span class="tiny">'+esc(fmtD(it.at))+' 등록</span></div>' +
+      '<div class="mf-row" style="align-items:flex-start"><span class="mf-k">② 제출</span><div style="flex:1">' +
+        (n ? '<div class="tk-files">' + sub.files.map(function(f, k){ return '<div class="tk-file"><button type="button" class="lnk-b" data-mfsf="'+id+'|'+k+'">📄 '+esc(f.name)+'</button><span class="tiny">'+esc(fmtD(f.at))+' '+esc(fmtTime(f.at))+'</span><button type="button" class="fchip-x" data-mfsx="'+id+'|'+k+'" title="삭제">×</button></div>'; }).join("") + '</div>' : '<p class="tiny" style="margin:2px 0 0">내려받은 파일을 작성해 올리면 제출됩니다.</p>') +
+        '<span class="btn btn-sm btn-grad" style="position:relative;overflow:hidden;margin-top:10px;display:inline-block">📎 파일 '+(n ? '더 ' : '')+'제출하기<input type="file" multiple data-mfu="'+id+'" style="position:absolute;inset:0;opacity:0;cursor:pointer"></span></div></div>')));
+  });
+  function find(id){ return mfDoc().items[id]; }
+  host.querySelectorAll("[data-mfd]").forEach(function(b){ b.addEventListener("click", function(){ formOpen(find(this.getAttribute("data-mfd")).file, true).catch(function(e){ toast("내려받지 못했습니다: " + pfErr(e)); }); }); });
+  host.querySelectorAll("[data-mfsf]").forEach(function(b){ b.addEventListener("click", function(){ var q = this.getAttribute("data-mfsf").split("|"); taskOpen(s.id, ex.manualSub[q[0]].files[+q[1]]); }); });
+  host.querySelectorAll("[data-mfsx]").forEach(function(b){ b.addEventListener("click", function(){
+    var q = this.getAttribute("data-mfsx").split("|"), sub = ex.manualSub[q[0]], f = sub.files[+q[1]]; if (!window.confirm("‘" + f.name + "’ 파일을 제출에서 뺄까요?")) return;
+    sub.files.splice(+q[1], 1); DB.studentExtra[s.id] = ex; renderMain(); toast("파일을 뺐습니다.");
+  }); });
+  host.querySelectorAll("[data-mfu]").forEach(function(inp){ inp.addEventListener("change", async function(){
+    var id = this.getAttribute("data-mfu"), fs = Array.prototype.slice.call(this.files || []); if (!fs.length) return;
+    for (var i = 0; i < fs.length; i++){ var bad = await pfCheck("MATERIAL", fs[i]); if (bad){ toast(fs[i].name + ": " + bad); this.value = ""; return; } }
+    toast("제출하는 중… " + fs.length + "개");
+    try {
+      var add = []; for (var j = 0; j < fs.length; j++) add.push(await mfUpload(id, fs[j]));
+      var sub = ex.manualSub[id] = ex.manualSub[id] || { files:[] }; sub.files = (sub.files || []).concat(add); sub.at = taskNow(); DB.studentExtra[s.id] = ex;
+      renderMain(); toast("제출했습니다: " + add.map(function(x){ return x.name; }).join(", "));
+    } catch (e){ this.value = ""; toast("제출하지 못했습니다: " + pfErr(e)); }
+  }); });
+  // 전자서명 — 지침서를 읽고 확인
+  var sg = ex.manualSign;
+  host.appendChild(h(card("현장실습 지침서 확인 전자서명", sg ? '<span class="badge b-teal">서명 완료</span>' : '<span class="badge b-amber">미서명</span>',
+    sg ? sigBlock(sg) + '<p class="tiny" style="margin-top:6px">서명 날짜: <b>'+esc(fmtD(sg.signedAt))+'</b> <button type="button" class="lnk-b" id="mfsRe" style="margin-left:8px">다시 서명</button></p>'
+       : '<p class="tiny" style="margin-bottom:8px">현장실습 지침서를 읽고 확인했다면 아래에 서명해 주세요.</p>' + sigHTML("mfs", s.name, "현장실습 지침서를 읽고 확인") + '<p class="err" id="mfsErr" hidden></p><div class="btnrow"><button type="button" class="btn btn-grad" id="mfsOk">전자서명 제출</button></div>')));
+  if ($("mfs_cv")){
+    sigInit("mfs");
+    $("mfsOk").addEventListener("click", function(){
+      var r = sigRead("mfs"); if (!r.ok){ $("mfsErr").textContent = r.reason; $("mfsErr").hidden = false; return; }
+      ex.manualSign = { name:r.name, dataUrl:r.dataUrl, signedAt:r.signedAt }; DB.studentExtra[s.id] = ex; renderMain(); toast("전자서명을 제출했습니다. (" + fmtD(r.signedAt) + ")");
+    });
+  }
+  var re = $("mfsRe"); if (re) re.addEventListener("click", function(){ if (!window.confirm("서명을 다시 할까요? 이전 서명은 지워집니다.")) return; ex.manualSign = null; DB.studentExtra[s.id] = ex; renderMain(); });
+}
+
+/* 교수 · 준비 교육 자료 맨 위: 지침서 파일 올리기 · 학생 제출 확인 */
+function manualFacultyCards(top){
+  var L = mfList(), studs = DB.students, wrap = h('<div></div>');
+  var subN = function(it){ return studs.filter(function(s){ var x = mfSubOf(s.id, it.id); return x && (x.files || []).length; }).length; };
+  var rows = L.map(function(it, i){
+    return '<tr'+(it.id === UI.mfSel ? ' class="ps-on"' : '')+'><td class="num">'+(i + 1)+'</td><td><b>'+esc(it.title || "")+'</b>'+(it.desc ? '<div class="tiny">'+esc(it.desc)+'</div>' : '')+'</td>' +
+      '<td>'+(it.file ? '<button type="button" class="lnk-b" data-mffd="'+esc(it.id)+'">📄 '+esc(it.file.file_name)+'</button>' : '-')+'</td><td class="num">'+esc(fmtD(it.at))+'</td>' +
+      '<td class="num">'+subN(it)+' / '+studs.length+'</td><td style="white-space:nowrap"><button type="button" class="btn btn-sm '+(it.id === UI.mfSel ? 'btn-teal' : 'btn-out')+'" data-mfsel="'+esc(it.id)+'">제출 확인</button> <button type="button" class="btn btn-sm btn-danger" data-mfdel="'+esc(it.id)+'">삭제</button></td></tr>';
+  }).join("");
+  wrap.appendChild(h(card("지침서 파일 올리기 (학생 [현장실습 지침서] 화면에 표시)", L.length + "개",
+    '<div class="mf-new"><input class="cell" id="mfT" placeholder="제목 (비우면 파일 이름)" style="flex:1;max-width:none"><input class="cell" id="mfD" placeholder="안내 (선택)" style="flex:1;max-width:none">' +
+    '<input type="file" id="mfF" accept="'+TASK_DOC_EXT+',.jpg,.jpeg,.png"><button type="button" class="btn btn-sm btn-grad" id="mfAdd">+ 파일 올리기</button></div>' +
+    (L.length ? tbl(["#","제목","파일","등록일","학생 제출","관리"], rows) : '<p class="tiny" style="margin-top:8px">올린 지침서 파일이 없습니다.</p>'))));
+  var it = L.filter(function(x){ return x.id === UI.mfSel; })[0];
+  if (it){
+    var srows = studs.map(function(s){
+      var sub = mfSubOf(s.id, it.id), has = sub && (sub.files || []).length;
+      return '<tr><td><b>'+esc(s.name)+'</b><div class="tiny mono">'+esc(s.no || "")+'</div></td><td class="tiny">'+esc(instName(s.institutionId))+'</td><td>'+(has ? '<span class="badge b-teal">제출 완료</span>' : '<span class="badge b-amber">미제출</span>')+'</td>' +
+        '<td class="num">'+(has ? esc(fmtD(sub.at))+' '+esc(fmtTime(sub.at)) : '-')+'</td><td>'+(has ? sub.files.map(function(f, k){ return '<button type="button" class="lnk-b" data-mfv="'+esc(s.id)+'|'+k+'">📄 '+esc(f.name)+'</button>'; }).join("<br>") : '<span class="tiny mu-t">-</span>')+'</td></tr>';
+    }).join("");
+    wrap.appendChild(h(card("학생 제출 파일 · " + (it.title || ""), "제출 " + subN(it) + " / " + studs.length + "명", tbl(["학생","실습기관","상태","제출일","제출 파일"], srows))));
+  }
+  top.parentNode.insertBefore(wrap, top);
+  $("mfAdd").addEventListener("click", async function(){
+    var btn = this, f = $("mfF").files[0]; if (!f){ toast("올릴 파일을 고르세요."); return; }
+    btn.disabled = true; btn.textContent = "올리는 중…";
+    try {
+      var st = (await uploadMany([f]))[0], id = newId("mf");
+      mfDoc().items[id] = { id:id, title:$("mfT").value.trim() || f.name.replace(/\.[^.]+$/, ""), desc:$("mfD").value.trim(), file:st, at:taskNow(), by:meName() };
+      renderMain(); toast("지침서 파일을 올렸습니다. 학생 [현장실습 지침서] 화면에 바로 표시됩니다.");
+    } catch (e){ btn.disabled = false; btn.textContent = "+ 파일 올리기"; toast("올리지 못했습니다: " + pfErr(e)); }
+  });
+  wrap.querySelectorAll("[data-mffd]").forEach(function(b){ b.addEventListener("click", function(){ formOpen(mfDoc().items[this.getAttribute("data-mffd")].file, true).catch(function(e){ toast("열지 못했습니다: " + pfErr(e)); }); }); });
+  wrap.querySelectorAll("[data-mfsel]").forEach(function(b){ b.addEventListener("click", function(){ var id = this.getAttribute("data-mfsel"); UI.mfSel = UI.mfSel === id ? null : id; renderMain(); }); });
+  wrap.querySelectorAll("[data-mfdel]").forEach(function(b){ b.addEventListener("click", function(){
+    var id = this.getAttribute("data-mfdel"), x = mfDoc().items[id]; if (!window.confirm("‘" + (x.title || "") + "’ 파일을 삭제할까요? 학생 화면에서도 빠집니다. (학생이 낸 파일 기록은 남습니다)")) return;
+    if (x.file) formRemoveFile(x.file); delete mfDoc().items[id]; if (UI.mfSel === id) UI.mfSel = null; renderMain(); toast("삭제했습니다.");
+  }); });
+  wrap.querySelectorAll("[data-mfv]").forEach(function(b){ b.addEventListener("click", function(){ var q = this.getAttribute("data-mfv").split("|"); taskOpen(q[0], mfSubOf(q[0], it.id).files[+q[1]]); }); });
+}
+/* 교수 · 현장실습 준비교육 운영 실적 자료 › 학생 지침서 — 맨 위: 파일 올리기, 아래: 학생 제출 파일 · 전자서명 */
+RENDER.FACULTY.stuManual = function(){
+  pageShell("학생 지침서", "", "");
+  var host = pbody(), anchor = h('<div></div>'); host.appendChild(anchor);
+  manualFacultyCards(anchor);
+  var L = mfList(), studs = DB.students;
+  var rows = studs.map(function(s){
+    var ex = stuExtra(s.id), sg = ex.manualSign, n = L.filter(function(it){ var x = mfSubOf(s.id, it.id); return x && (x.files || []).length; }).length;
+    var last = L.map(function(it){ var x = mfSubOf(s.id, it.id); return x && x.at || ""; }).sort().pop();
+    return '<tr><td><b>'+esc(s.name)+'</b><div class="tiny mono">'+esc(s.no || "")+'</div></td><td class="tiny">'+esc(instName(s.institutionId))+'</td>' +
+      '<td>'+(L.length ? (n === L.length ? '<span class="badge b-teal">모두 제출</span>' : '<span class="badge b-amber">'+n+' / '+L.length+'</span>') : '<span class="tiny mu-t">-</span>')+(last ? '<div class="tiny">'+esc(fmtD(last))+'</div>' : '')+'</td>' +
+      '<td>'+(sg && sg.dataUrl ? '<img class="sig-thumb" src="'+sg.dataUrl+'" alt="서명">' : '<span class="tiny mu-t">미서명</span>')+'</td><td class="num">'+(sg ? esc(fmtD(sg.signedAt)) : '-')+'</td></tr>';
+  }).join("");
+  var signed = studs.filter(function(s){ return stuExtra(s.id).manualSign; }).length;
+  host.appendChild(h(card("학생별 제출 · 전자서명 현황", "서명 " + signed + " / " + studs.length + "명", studs.length ? tbl(["학생","실습기관","제출 파일","전자서명","서명 날짜"], rows) : '<p class="tiny">학생이 없습니다.</p>')));
+};
 RENDER.STAFF.prepEdu = function(){
   RENDER.FACULTY.prepMaterial();
   var hd = document.querySelector("#main .page-hd h2"); if (hd) hd.textContent = "준비 교육";
@@ -8715,7 +8838,7 @@ var SB = REAL ? window.supabase.createClient(realBaseUrl(APP_CONFIG.supabaseUrl)
 var RS = { me:null, saved:{}, savedProfiles:{}, timer:null, busy:false, pending:false, err:"", lastAt:null, files:{} };
 
 /* 공용 문서: 기관·안내서·기초 코드 등 (public = 로그인한 모든 사용자 읽기, 교수·행정·관리자 쓰기) */
-var REAL_PUBLIC = ["regs","formPosts","codes","apxInsts","handbook","guide","contacts","term","prepSessions","preEducation","reqDocList","assignments","surveyItems","instSurveyItems","evalItems","prepGate","docCats","docMaster","instDocMaster","rbac"];
+var REAL_PUBLIC = ["manualFiles","regs","formPosts","codes","apxInsts","handbook","guide","contacts","term","prepSessions","preEducation","reqDocList","assignments","surveyItems","instSurveyItems","evalItems","prepGate","docCats","docMaster","instDocMaster","rbac"];
 /* 교직원 전용 문서: 선발 점수·성적·순회지도 등 */
 var REAL_STAFF = ["certApproval","opsStat","mou","instAgree","instSelect","boards","visitTables","manualDist","apxSel","grading","visits","facultyChecks","surveyNotes","documents","evaluations","instOps","evalItemsInst","instSurveys","adminFilesDoc","adminPosts","instDocStatus","docVerifyLog"];
 function realGet(key){
@@ -8886,7 +9009,7 @@ function realReset(){
   DB.placement = {}; DB.studentExtra = {}; DB.facultyChecks = {}; DB.surveyNotes = {}; DB.instOps = {}; DB.evalItemsInst = {};
   DB.grading.scores = {}; DB.grading.notes = {}; DB.prepSession.attendees = {};
   DB.apxSeed = []; DB.apxSel = { scores:{}, cond:{}, map:{}, confirmed:null };
-  DB.regs = null; DB.boards = null; DB.visitTables = null; DB.manualDist = null; DB.instAgree = null; DB.instSelect = null; DB.mou = null; DB.opsStat = null; DB.instDocStatus = null; DB.certApproval = null;
+  DB.regs = null; DB.boards = null; DB.visitTables = null; DB.manualDist = null; DB.instAgree = null; DB.instSelect = null; DB.mou = null; DB.opsStat = null; DB.manualFiles = null; DB.instDocStatus = null; DB.certApproval = null;
   PLC.saved = null; PLC.draft = null; DB.prepFiles = []; DB.prepSessions = null; DB._prepFromServer = false; DB.docMaster = null;
   Object.defineProperty(DB, "institutions", { configurable:true, get:function(){ return apxInsts().map(function(x){ return { id:x.id, name:x.name, type:x.grp }; }); } });
   NAV.ADMIN = NAV.ADMIN.filter(function(n){ return n.id !== "logs" && n.id !== "backup"; });
